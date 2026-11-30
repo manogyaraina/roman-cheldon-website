@@ -467,6 +467,130 @@ body header {
 padding-top: 5px !important;
 padding-bottom: 5px !important;
 }
+.overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.88);
+backdrop-filter: blur(6px);
+display: flex;
+justify-content: center;
+align-items: center;
+z-index: 9999;
+}
+
+.overlay-content {
+background: #0d0d0d;
+border: 1px solid rgba(197, 168, 128, 0.35);
+padding: 60px 50px;
+width: 92%;
+max-width: 560px;
+text-align: center;
+position: relative;
+box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+}
+
+.close-btn {
+position: absolute;
+top: 18px;
+right: 24px;
+font-size: 28px;
+cursor: pointer;
+color: #a89f91;
+transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+color: #ffffff;
+}
+
+.overlay-brand {
+font-size: 12px;
+letter-spacing: 5px;
+color: #c5a880;
+margin: 0 0 14px 0;
+text-transform: uppercase;
+}
+
+.overlay-content h2 {
+font-family: var(--font-heading);
+font-size: 32px;
+letter-spacing: 2px;
+color: #f5f1eb;
+margin: 0 0 16px 0;
+font-weight: normal;
+}
+
+.overlay-subtext {
+font-size: 14px;
+line-height: 1.7;
+color: #b5afa6;
+margin: 0 auto 32px auto;
+max-width: 420px;
+}
+
+.overlay-content input {
+width: 100%;
+padding: 15px 12px;
+margin: 10px 0;
+background: transparent;
+border: none;
+border-bottom: 1px solid rgba(197, 168, 128, 0.4);
+color: #ffffff;
+font-size: 14px;
+letter-spacing: 0.5px;
+box-sizing: border-box;
+outline: none;
+transition: border-color 0.3s ease;
+}
+
+.overlay-content input:focus {
+border-bottom-color: #c5a880;
+}
+
+.overlay-content input::placeholder {
+color: #7d776e;
+letter-spacing: 1px;
+}
+
+.overlay-content button[type="submit"] {
+width: 100%;
+padding: 16px;
+background-color: #c5a880;
+color: #0d0d0d;
+border: none;
+cursor: pointer;
+font-size: 13px;
+font-weight: bold;
+letter-spacing: 3px;
+text-transform: uppercase;
+margin-top: 26px;
+transition: background-color 0.3s ease;
+}
+
+.overlay-content button[type="submit"]:hover {
+background-color: #d8be98;
+}
+
+.skip-btn {
+background: none;
+border: none;
+color: #8c857b;
+font-size: 12px;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+margin-top: 22px;
+cursor: pointer;
+transition: color 0.3s ease;
+}
+
+.skip-btn:hover {
+color: #f5f1eb;
+}
+
+
 
 </style>
 </head>
@@ -753,8 +877,30 @@ header.style.setProperty("pointer-events", "auto", "important");
 // Yeh lines scroll ko activate karengi
 window.addEventListener("scroll", hideHeaderOnScroll, true);
 document.addEventListener("scroll", hideHeaderOnScroll, true);
-</script>
+function closeOverlay() {
+document.getElementById('welcome-overlay').style.display = 'none';
+}
 
+function handleFormSubmit(event) {
+event.preventDefault();
+closeOverlay();
+}
+</script>
+<div id="welcome-overlay" class="overlay">
+<div class="overlay-content">
+<p class="overlay-brand">ROMAN CHELDON</p>
+<h2>THE ART OF FINE LEATHER</h2>
+<p class="overlay-subtext">Step into timeless European craftsmanship. Join our private list for early access to handcrafted collections and bespoke releases.</p>
+<form onsubmit="handleFormSubmit(event)">
+<input type="hidden" name="access_key" value="2a54a2d7-2e3a-4b65-a61c-1a122c0002a7">
+<input type="hidden" name="subject" value="New Roman Cheldon Welcome Pop-up Lead">
+<input type="tel" name="whatsapp" placeholder="WhatsApp Number" required>
+<input type="email" name="email" placeholder="Email Address" required>
+<button type="submit" id="overlay-submit-btn">ENTER THE HOUSE</button>
+</form>
+<button class="skip-btn" onclick="closeOverlay()">Continue to Website</button>
+</div>
+</div>
 </body>
 </html>
 
