@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Roman Cheldon - Leather Essentials</title>
+<link href="https://fonts.googleapis.com/css2?family-Cinzel.wght@400;600&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
 <style>
@@ -103,7 +104,6 @@ color: var(--gold);
 .nav-links.active {
 display: flex;
 }
-/* -------------------------------------- */
 
 .hero {
 width: 100%;
@@ -590,8 +590,188 @@ transition: color 0.3s ease;
 color: #f5f1eb;
 }
 
+.two-column-section {
+display: flex;
+justify-content: center;
+gap: 60px; /* Dono cards ke beech ka gap */
+width: 100%; /* Side se space dene ke liye */
+background-color: #FAF8EB;
+margin: 0;
+padding: 60px 10%;
+}
 
+.side-card {
+flex: 1;
+height: 260px; /* Height kam kar di hai taaki cards compact lagein */
+position: relative;
+text-decoration: none;
+display: flex;
+justify-content: center;
+align-items: center;
+background-size: cover;
+background-position: center;
+border-radius: 12px; /* Corners round karne ke liye */
+overflow: hidden;
+transition: transform 0.3s ease;
+}
 
+/* Apni images ka sahi path yahan rakhein */
+.side-card.rugged {
+background-image: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)), url('images/frontier.png');
+}
+
+.side-card.premium {
+background-image: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)), url('images/premium.png');
+}
+
+.card-content {
+background: transparent; /* Text ke peeche ka dark box hata diya */
+border: none; /* Border hata diya */
+padding: 0;
+text-align: center;
+}
+
+.card-content h3 {
+color: #ffffff;
+font-size: 20px;
+font-weight: 700;
+letter-spacing: 2px;
+margin: 0;
+text-transform: uppercase;
+text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8); /* Taaki text saaf dikhe */
+}
+
+.side-card:hover {
+transform: scale(1.02);
+}
+/* Frontier Card Layout & Left Gradient */
+.side-card.rugged {
+justify-content: flex-start;
+padding-left: 35px;
+background-image: linear-gradient(to right, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.05) 100%), url('images/frontier.png');
+}
+
+.frontier-content {
+text-align: center;
+max-width: 260px;
+}
+
+/* "— THE —" line style */
+.frontier-top {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+margin-bottom: 2px;
+}
+
+.frontier-top .line {
+width: 38px;
+height: 1px;
+background-color: #d4b078;
+opacity: 0.7;
+}
+
+.frontier-top .the-text {
+font-family: 'Cinzel', serif;
+color: #d4b078;
+font-size: 13px;
+letter-spacing: 3px;
+}
+
+/* Main "FRONTIER" Title */
+.frontier-title {
+font-family: 'Cinzel', serif;
+color: #d4b078;
+font-size: 36px;
+font-weight: 500;
+letter-spacing: 4px;
+margin: 0;
+line-height: 1.1;
+text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+/* "RUGGED & HERITAGE" Subtitle */
+.frontier-sub {
+font-family: 'Cinzel', serif;
+color: #d4b078;
+font-size: 11px;
+letter-spacing: 3px;
+margin: 4px 0 16px 0;
+text-transform: uppercase;
+}
+
+/* Bottom Tagline */
+.frontier-desc {
+font-family: 'Cormorant Garamond', serif;
+color: #e8dfd1;
+font-size: 15px;
+line-height: 1.35;
+margin: 0;
+text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+/* Premium Card Layout & Right Gradient */
+.side-card.premium {
+justify-content: flex-start;
+padding-left: 35px;
+background-image: linear-gradient(to left, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.05) 100%), url('images/premium.png');
+}
+
+.premium-content {
+text-align: center;
+max-width: 260px;
+}
+
+.premium-top {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+margin-bottom: 2px;
+}
+
+.premium-top .line {
+width: 38px;
+height: 1px;
+background-color: #d4b078;
+opacity: 0.7;
+}
+
+.premium-top .the-text {
+font-family: 'Cinzel', serif;
+color: #d4b078;
+font-size: 13px;
+letter-spacing: 3px;
+}
+
+.premium-title {
+font-family: 'Cinzel', serif;
+color: #d4b078;
+font-size: 36px;
+font-weight: 500;
+letter-spacing: 4px;
+margin: 0;
+line-height: 1.1;
+text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.premium-sub {
+font-family: 'Cinzel', serif;
+color: #d4b078;
+font-size: 11px;
+letter-spacing: 3px;
+margin: 4px 0 16px 0;
+text-transform: uppercase;
+}
+
+.premium-desc {
+font-family: 'Cormorant Garamond', serif;
+color: #e8dfd1;
+font-size: 15px;
+line-height: 1.35;
+margin: 0;
+text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
 </style>
 </head>
 <body>
@@ -632,8 +812,10 @@ color: #f5f1eb;
 
 <!-- HERO -->
 <section class="hero">
-<!-- Replace placeholder with actual hero image -->
-<img src="images/Handicraft.png" alt="Leather Craftsman" class="hero-image">
+<video autoplay loop muted playsinline class="hero-image">
+<source src="images/hero-video.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
 </section>
 
 <!-- COMING SOON -->
@@ -661,6 +843,36 @@ color: #f5f1eb;
 </div>
 </div>
 </section>
+
+<div class="two-column-section">
+<!-- Rugged Section -->
+<a href="frontier.html" class="side-card rugged">
+<div class="frontier-content">
+<div class="frontier-top">
+<span class="line"></span>
+<span class="the-text">THE</span>
+<span class="line"></span>
+</div>
+<h3 class="frontier-title">FRONTIER</h3>
+<p class="frontier-sub">RUGGED &amp; HERITAGE</p>
+<p class="frontier-desc">For those who appreciate character<br>and craftsmanship.</p>
+</div>
+</a>
+
+<!-- Premium Section -->
+<a href="premium.html" class="side-card premium">
+<div class="premium-content">
+<div class="premium-top">
+<span class="line"></span>
+<span class="the-text">THE</span>
+<span class="line"></span>
+</div>
+<h3 class="premium-title">PREMIUM</h3>
+<p class="premium-sub">REFINED ELEGANCE</p>
+<p class="premium-desc">Uncompromising quality for the discerning individual.</p>
+</div>
+</a>
+</div>
 
 <!-- ABOUT US -->
 <section class="about-us">
