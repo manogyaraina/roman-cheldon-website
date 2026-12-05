@@ -772,6 +772,53 @@ line-height: 1.35;
 margin: 0;
 text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
 }
+@media (max-width: 768px) {
+.two-column-section {
+flex-direction: column; /* Dono cards ek ke neeche ek aa jayenge */
+gap: 25px;
+padding: 40px 15px;
+}
+
+.side-card {
+flex: none;
+width: 100%;
+height: 220px; /* Mobile par sahi rectangular shape rahega */
+}
+
+.side-card.rugged,
+.side-card.premium {
+padding-left: 20px;
+padding-right: 20px;
+}
+
+.frontier-content,
+.premium-content {
+max-width: 200px; /* Text left side mein fit rahega, katega nahi */
+}
+
+.frontier-top .line,
+.premium-top .line {
+width: 25px;
+}
+
+.frontier-title,
+.premium-title {
+font-size: 26px;
+letter-spacing: 3px;
+}
+
+.frontier-sub,
+.premium-sub {
+font-size: 10px;
+letter-spacing: 2px;
+margin: 4px 0 10px 0;
+}
+
+.frontier-desc,
+.premium-desc {
+font-size: 13px;
+}
+}
 </style>
 </head>
 <body>
@@ -812,10 +859,7 @@ text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
 
 <!-- HERO -->
 <section class="hero">
-<video autoplay loop muted playsinline class="hero-image">
-<source src="images/hero-video.mp4" type="video/mp4">
-Your browser does not support the video tag.
-</video>
+<img src="images/Handicraft.png" alt="Leather Craftsman" class="hero-image">
 </section>
 
 <!-- COMING SOON -->
