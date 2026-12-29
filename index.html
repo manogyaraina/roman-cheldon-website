@@ -249,7 +249,7 @@ box-sizing: border-box;
 
 .newsletter-section {
 display: flex;
-flex-direction: column; /* Email upar, button neeche */
+flex-direction: column;
 align-items: center;
 max-width: 700px; /* Box ki lambai */
 margin: 30px auto 0 auto;
@@ -349,15 +349,15 @@ font-weight: bold;
 }
 
 .category-card {
-position: relative; /* This is the secret to making overlays work */
+position: relative; 
 display: block;
 text-decoration: none;
 }
 
 .category-card img {
 width: 100%;
-height: 220px; /* Forces all images to be exactly the same height */
-object-fit: cover; /* Makes the images fill the space perfectly without distorting */
+height: 220px; 
+object-fit: cover;
 border-radius: 8px;
 display: block;
 filter: brightness(75%); /* Darkens the image slightly */
@@ -774,7 +774,7 @@ text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
 }
 @media (max-width: 768px) {
 .two-column-section {
-flex-direction: column; /* Dono cards ek ke neeche ek aa jayenge */
+flex-direction: column;
 gap: 25px;
 padding: 40px 15px;
 }
@@ -782,7 +782,7 @@ padding: 40px 15px;
 .side-card {
 flex: none;
 width: 100%;
-height: 220px; /* Mobile par sahi rectangular shape rahega */
+height: 220px;
 }
 
 .side-card.rugged,
@@ -793,7 +793,7 @@ padding-right: 20px;
 
 .frontier-content,
 .premium-content {
-max-width: 200px; /* Text left side mein fit rahega, katega nahi */
+max-width: 200px;
 }
 
 .frontier-top .line,
@@ -819,7 +819,221 @@ margin: 4px 0 10px 0;
 font-size: 13px;
 }
 }
+/* Luxury Scroll-Driven Video Section */
+.luxury-scroll-section {
+position: relative;
+width: 100%;
+height: 100vh;
+overflow: hidden;
+display: flex;
+align-items: center;
+justify-content: center;
+background-color: #0e0d0c;
+}
+
+.scroll-bg-video {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+z-index: 1;
+}
+
+.scroll-overlay {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.55);
+z-index: 2;
+}
+
+.scroll-text-wrap {
+position: relative;
+z-index: 3;
+text-align: center;
+width: 100%;
+padding: 0 20px;
+pointer-events: none;
+}
+
+.split-words {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 18px;
+flex-wrap: nowrap;
+}
+
+.word-left,
+.word-right {
+font-family: 'Cinzel', serif;
+font-size: clamp(30px, 6vw, 72px);
+letter-spacing: 6px;
+color: #e8dfd1;
+text-transform: uppercase;
+display: inline-block;
+will-change: transform, opacity;
+}
+
+.scroll-tagline {
+font-family: 'Cormorant Garamond', serif;
+font-size: clamp(16px, 2.5vw, 24px);
+letter-spacing: 3px;
+color: #d4b078;
+margin-top: 16px;
+opacity: 0;
+transform: translateY(20px);
+}
+.luxury-scroll-section {
+z-index: 1;
+}
+
+/* Smooth Merge Effect (No Hard Edge) */
+.scroll-bg-video {
+will-change: transform, filter;
+}
+
+.coming-soon {
+position: relative;
+z-index: 10;
+background: linear-gradient(
+to bottom,
+rgba(5, 5, 5, 0) 0%,
+rgba(5, 5, 5, 0.42) 22%,
+rgba(5, 5, 5, 0.72) 55%,
+rgba(5, 5, 5, 0.94) 100%
+);
+min-height: 100vh;
+width: 100%;
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 120px 20px 60px;
+}
+html, body {
+margin-top: 0 !important;
+padding-top: 0 !important;
+}
+
+.country-selector {
+position: absolute !important;
+top: 10px !important;
+right: 16px !important;
+left: auto !important;
+width: auto !important;
+margin: 0 !important;
+padding: 0 !important;
+background: transparent !important;
+border: none !important;
+box-shadow: none !important;
+z-index: 60 !important;
+text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.country-selector select {
+background: transparent !important;
+border: none !important;
+}
+
+.country-selector select option {
+background: #050505;
+color: #ffffff;
+}
+
+header {
+position: absolute !important;
+top: 0 !important;
+left: 0 !important;
+width: 100% !important;
+margin: 0 !important;
+padding-top: 40px !important;
+background: transparent !important;
+border: none !important;
+box-shadow: none !important;
+z-index: 50 !important;
+}
+
+.luxury-scroll-section {
+margin-top: 0 !important;
+}
+/* Logo Size Bada Karne Ke Liye */
+header .logo img,
+.logo img,
+header img {
+height: 100px !important;
+width: auto !important;
+max-height: 100px !important;
+max-width: 85vw !important;
+object-fit: contain !important;
+}
+
+/* Agar Logo Text Mein Hai */
+header .logo,
+.logo {
+font-size: 28px !important;
+letter-spacing: 3px !important;
+}
+
+/* Mobile Screen Ke Liye Size */
+@media (max-width: 768px) {
+header .logo img,
+.logo img,
+header img {
+height: 70px !important;
+max-height: 70px !important;
+max-width: 75vw !important;
+}
+
+header .logo,
+.logo {
+font-size: 22px !important;
+letter-spacing: 2px !important;
+}
+}
+.luxury-scroll-section .word-left,
+.luxury-scroll-section .word-right {
+display: inline-block;
+background: linear-gradient(
+170deg,
+#FCE69B 0%,
+#E5BA57 28%,
+#F4D47A 50%,
+#D49C36 78%,
+#B97F24 100%
+);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent !important;
+-webkit-text-fill-color: transparent !important;
+filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
+}
+.coming-soon h1,
+.coming-soon h2,
+.coming-soon h3 {
+font-family: 'Cormorant Garamond', Georgia, serif;
+font-weight: 500;
+text-transform: uppercase;
+letter-spacing: 0.22em;
+line-height: 1.25;
+}
+
+.coming-soon p {
+font-family: 'Montserrat', Arial, sans-serif;
+font-weight: 400;
+font-size: 15px;
+letter-spacing: 0.08em;
+line-height: 1.9;
+}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -841,7 +1055,7 @@ font-size: 13px;
 
 <div style="display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0; margin: 0;">
 <img src="images/logo.png" alt="Roman Cheldon Logo">
-<h2 style="color: var(--gold); margin-top: 10px; font-family: var(--font-heading); font-size: 28px;">Redefined Leather Essentials</h2>
+<h2 style="color: var(--gold); margin-top: 10px; font-family: var(--font-heading); font-size: 28px;"></h2>
 </div>
 
 <!-- <div class="header-spacer"></div> -->
@@ -857,35 +1071,26 @@ font-size: 13px;
 </nav>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-<img src="images/Handicraft.png" alt="Leather Craftsman" class="hero-image">
+<!-- LUXURY SCROLL ANIMATION -->
+<section class="luxury-scroll-section">
+<video class="scroll-bg-video" autoplay loop muted playsinline>
+<source src="images/hero-video.mp4" type="video/mp4">
+</video>
+<div class="scroll-overlay"></div>
+<div class="scroll-text-wrap">
+<div class="split-words">
+<span class="word-left">ROMAN</span>
+<span class="word-right">CHELDON</span>
+</div>
+<p class="scroll-tagline">From the day you dream, Till the date you achieve</p>
+</div>
 </section>
 
 <!-- COMING SOON -->
 <section class="coming-soon">
-<h2 style="font-size: 24px;">COMING SOON</h2>
-<p style="font-size: 17px;">The date is approaching fast and we're making preparations. Don't miss out!</p>
-
-<!-- COUNTDOWN TIMER -->
-<div id="countdown-timer" class="countdown">
-<div class="time-box">
-<span id="days" class="number">00</span>
-<span class="label">Days</span>
-</div>
-<div class="time-box">
-<span id="hours" class="number">00</span>
-<span class="label">Hours</span>
-</div>
-<div class="time-box">
-<span id="minutes" class="number">00</span>
-<span class="label">Mins</span>
-</div>
-<div class="time-box">
-<span id="seconds" class="number">00</span>
-<span class="label">Secs</span>
-</div>
-</div>
+<div style="width: 48px; height: 1px; background-color: #d4b078; margin: 0 auto 26px; opacity: 0.75;"></div>
+<p style="font-size: clamp(15px, 2vw, 18px); line-height: 1.85; max-width: 820px; margin: 0 auto; padding: 0 15px; text-align: center; color: var(--cream);">At <span style="color: #E5BA57; letter-spacing: 1px;">ROMAN CHELDON</span>, our vision is to redefine modern leather essentials through timeless design, uncompromising craftsmanship, and quiet confidence. We believe true luxury is not about excess it is about precision, authenticity, and enduring quality. Every piece we create is designed to become a part of your journey, crafted from premium leather to age beautifully and last for years. Our commitment is to build a brand that stands for elegance, durability, and refined simplicity, creating products for those who appreciate excellence without the need to announce it. We are building more than a leather brand we are creating a legacy of craftsmanship for those who know.</p>
+<div style="width: 48px; height: 1px; background-color: #d4b078; margin: 26px auto 0; opacity: 0.75;"></div>
 </section>
 
 <div class="two-column-section">
@@ -917,48 +1122,6 @@ font-size: 13px;
 </div>
 </a>
 </div>
-
-<!-- ABOUT US -->
-<section class="about-us">
-<h2 style="margin-bottom: 0; font-size: 40px;">About us</h2>
-
-<!-- Replace with actual logo image -->
-<img src="images/Graphic_logo.png" alt="Roman Cheldon" style="width: 200px; display: block; margin: -45px auto -150px auto;">
-<div class="brand-name" style="font-size: 32px;">Roman Cheldon</div>
-
-<h3 style="margin-top: 0; font-size: 20px;">OUR VISION</h3>
-<p style="font-size: 17px;">At ROMAN CHELDON, our vision is to redefine modern leather essentials through timeless design, uncompromising craftsmanship, and quiet confidence. We believe true luxury is not about excess—it is about precision, authenticity, and enduring quality.
-
-Every piece we create is designed to become a part of your journey, crafted from premium leather to age beautifully and last for years. Our commitment is to build a brand that stands for elegance, durability, and refined simplicity, creating products for those who appreciate excellence without the need to announce it.
-
-We are building more than a leather brand—we are creating a legacy of craftsmanship for those who know. </p>
-
-
-<div class="social-follow">
-<p>Follow us on</p>
-<div class="social-icons">
-<!-- Instagram Link -->
-<a href="https://www.instagram.com/roman_cheldon/"_blank">
-<i class="fa-brands fa-instagram"></i>
-</a>
-
-<!-- Facebook Link -->
-<a href="https://www.facebook.com/profile.php?id=61589980367619">
-<i class="fa-brands fa-facebook-f"></i>
-</a>
-
-<!-- YouTube Link -->
-<a href="https://www.youtube.com/@RomanCheldon"_blank">
-<i class="fa-brands fa-youtube"></i>
-</a>
-
-<!-- LinkedIn Link -->
-<a href="https://www.linkedin.com/company/roman-cheldon/">
-<i class="fa-brands fa-linkedin"></i>
-</a>
-</div>
-</div>
-</section>
 
 <!-- NEWSLETTER -->
 <section class="newsletter">
@@ -1018,11 +1181,33 @@ We are building more than a leather brand—we are creating a legacy of craftsma
 
 <!-- FOOTER -->
 <footer>
-<div class="footer-content">
-<h4>Company</h4>
-<p><strong>Contact Us:</strong> Roman Cheldon</p>
-<p><strong>Customer Care:</strong> +918081818237</p>
-<p><strong>Email:</strong> <a href="mailto:feedback@romancheldon.com">feedback@romancheldon.com</a></p>
+<div class="footer-content" style="text-align: left; width: 100%; box-sizing: border-box; padding: 0 30px;">
+<h4>Contact Us</h4>
+<p><strong></strong>ROMAN CHELDON</p>
+<p><strong></strong>+918081818237</p>
+<p><strong></strong> <a href="mailto:">feedback@romancheldon.com</a></p>
+
+<div class="social-icons" style="margin-top: 20px; display: flex; justify-content: flex-start; align-items: center; gap: 18px;">
+<!-- Instagram Link -->
+<a href="https://www.instagram.com/roman_cheldon/" target="_blank" style="color: #fff; font-size: 18px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+<!-- Facebook Link -->
+<a href="https://www.facebook.com/profile.php?id=61589980367619" target="_blank" style="color: #fff; font-size: 18px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">
+<i class="fa-brands fa-facebook-f"></i>
+</a>
+
+<!-- YouTube Link -->
+<a href="https://www.youtube.com/@RomanCheldon" target="_blank" style="color: #fff; font-size: 18px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">
+<i class="fa-brands fa-youtube"></i>
+</a>
+
+<!-- LinkedIn Link -->
+<a href="https://www.linkedin.com/company/roman-cheldon/" target="_blank" style="color: #fff; font-size: 18px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">
+<i class="fa-brands fa-linkedin"></i>
+</a>
+</div>
 </div>
 <div class="divider"></div>
 <div class="copyright">
@@ -1039,32 +1224,6 @@ Copyright Roman Cheldon 2026 - All Rights Reserved
 
 <!-- ========================================== -->
 <!-- YOUR SCRIPT GOES RIGHT HERE -->
-<script>
-// 1. Set your launch date here!
-var launchDate = new Date(2027, 1, 1, 9, 0, 0).getTime();
-
-// 2. Update the countdown every 1 second
-var timer = setInterval(function() {
-var now = new Date().getTime();
-var distance = launchDate - now;
-
-var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-document.getElementById("days").innerHTML = days;
-document.getElementById("hours").innerHTML = hours;
-document.getElementById("minutes").innerHTML = minutes;
-document.getElementById("seconds").innerHTML = seconds;
-
-if (distance < 0) {
-clearInterval(timer);
-document.getElementById("countdown-timer").innerHTML = "<h3 style='color: white;'>WE ARE LIVE!</h3>";
-}
-}, 1000);
-</script>
-<!-- ========================================== -->
 <script>
 function toggleMenu() {
 const menu = document.getElementById("mobile-menu");
@@ -1157,6 +1316,50 @@ closeOverlay();
 <button class="skip-btn" onclick="closeOverlay()">Continue to Website</button>
 </div>
 </div>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.set(".coming-soon", { marginTop: "-100vh" });
+
+let scrollTl = gsap.timeline({
+scrollTrigger: {
+trigger: ".luxury-scroll-section",
+start: "top top",
+end: "+=250%",
+scrub: 0.3,
+pin: true,
+pinSpacing: true,
+anticipatePin: 1
+}
+});
+scrollTl
+// 1. ROMAN / CHELDON alag honge aur tagline aayegi (0 → 0.35)
+.to(".word-left", { x: "-45vw", opacity: 0, duration: 0.35 }, 0)
+.to(".word-right", { x: "45vw", opacity: 0, duration: 0.35 }, 0)
+.to(".scroll-overlay", { backgroundColor: "rgba(0, 0, 0, 0.2)", duration: 0.35 }, 0)
+.to(".scroll-tagline", { opacity: 1, y: 0, duration: 0.20 }, 0.15)
+
+// 2. 0.35 se 0.60 tak breathing room (Coming Soon abhi late aayega)
+
+// 3. Coming Soon upar aate hi background ke saath merge hoga (0.60 → 1.0)
+.fromTo(
+".scroll-tagline",
+{ opacity: 1, y: 0 },
+{ opacity: 0, y: -25, duration: 0.18, immediateRender: false },
+0.60
+)
+.fromTo(
+".scroll-overlay",
+{ backgroundColor: "rgba(0, 0, 0, 0.2)" },
+{ backgroundColor: "rgba(5, 5, 5, 0.72)", duration: 0.40, immediateRender: false },
+0.60
+)
+.to(
+".scroll-bg-video",
+{ scale: 1.08, duration: 0.40 },
+0.60
+);
+</script>
 </body>
 </html>
 
