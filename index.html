@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿f<!DOCTYPE html>
 <html lang="en">
 <head>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
@@ -1073,7 +1073,7 @@ line-height: 1.9;
 
 <!-- LUXURY SCROLL ANIMATION -->
 <section class="luxury-scroll-section">
-<video class="scroll-bg-video" autoplay loop muted playsinline>
+<video class="scroll-bg-video" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture>
 <source src="images/hero-video.mp4" type="video/mp4">
 </video>
 <div class="scroll-overlay"></div>
@@ -1359,6 +1359,33 @@ scrollTl
 { scale: 1.08, duration: 0.40 },
 0.60
 );
+(() => {
+const bgVideo = document.querySelector(".scroll-bg-video");
+if (!bgVideo) return;
+
+bgVideo.muted = true;
+bgVideo.defaultMuted = true;
+bgVideo.loop = true;
+bgVideo.playsInline = true;
+bgVideo.setAttribute("muted", "");
+bgVideo.setAttribute("playsinline", "");
+
+const tryPlayVideo = () => {
+if (!bgVideo.paused) return;
+const playPromise = bgVideo.play();
+if (playPromise !== undefined) {
+playPromise.catch(() => {});
+}
+};
+
+tryPlayVideo();
+bgVideo.addEventListener("canplay", tryPlayVideo, { once: true });
+document.addEventListener("touchstart", tryPlayVideo, { once: true, passive: true });
+document.addEventListener("click", tryPlayVideo, { once: true });
+document.addEventListener("visibilitychange", () => {
+if (!document.hidden) tryPlayVideo();
+});
+})();
 </script>
 </body>
 </html>
